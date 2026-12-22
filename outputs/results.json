@@ -1,0 +1,50 @@
+{
+  "rows": 180519,
+  "shipped": 172765,
+  "late_rate": 0.5728996035076549,
+  "by_mode": {
+    "First Class": {
+      "items": 26513,
+      "late_rate": 1.0,
+      "promised": 1.0,
+      "actual": 2.0
+    },
+    "Second Class": {
+      "items": 33806,
+      "late_rate": 0.7982902443353251,
+      "promised": 2.0,
+      "actual": 3.9931668934508666
+    },
+    "Same Day": {
+      "items": 9293,
+      "late_rate": 0.47928548369740664,
+      "promised": 0.0,
+      "actual": 0.47928548369740664
+    },
+    "Standard Class": {
+      "items": 103153,
+      "late_rate": 0.39769080879858076,
+      "promised": 4.0,
+      "actual": 3.9936986806006614
+    }
+  },
+  "auc_drop": {
+    "Shipping mode and promised days": 0.2351110771863345,
+    "Geography": 0.004340600197063504,
+    "Everything else": 0.0002680868498098343
+  },
+  "bands": {
+    "Low (<0.40)": {
+      "share": 0.04156415525774986,
+      "late_rate": 0.37186629526462395
+    },
+    "Medium (0.40-0.70)": {
+      "share": 0.6087875191756635,
+      "late_rate": 0.41168639756573006
+    },
+    "High (0.70+)": {
+      "share": 0.3496483255665866,
+      "late_rate": 0.8756622516556292
+    }
+  }
+}

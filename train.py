@@ -107,11 +107,13 @@ def main(path):
     rows.append({"model": "Baseline (shipping mode only)",
                  "val_roc_auc": roc_auc_score(y.iloc[val], mode_p(val)),
                  **evaluate(y.iloc[test], mode_p(test))})
+    probs = {"actual": y.iloc[test].to_numpy(), "Shipping mode rule": mode_p(test)}
     for name, m in models.items():
         base = build(m).fit(X.iloc[train], y.iloc[train])
         # Class weights distort probabilities; calibrate them on the validation rows.
         fitted[name] = CalibratedClassifierCV(FrozenEstimator(base), method="isotonic") \
             .fit(X.iloc[val], y.iloc[val])
+        probs[name] = fitted[name].predict_proba(X.iloc[test])[:, 1]
         row = {"model": name,
                "val_roc_auc": roc_auc_score(y.iloc[val], fitted[name].predict_proba(X.iloc[val])[:, 1])}
         row.update(evaluate(y.iloc[test], fitted[name].predict_proba(X.iloc[test])[:, 1]))
@@ -134,6 +136,7 @@ def main(path):
     scored.drop(columns=["Customer Fname", "Customer Lname", "Customer Street"],
                 errors="ignore").to_csv("scored_orders.csv", index=False)
     metrics.to_csv("metrics.csv", index=False)
+    pd.DataFrame(probs).to_csv("test_predictions.csv", index=False)
     joblib.dump({"model": model, "features": list(X.columns), "typical": typical,
                  "best": best}, "model.joblib", compress=3)
     print(json.dumps({"best_model": best, "rows": len(df), "late_rate": float(y.mean())}))
