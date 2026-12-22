@@ -1,4 +1,6 @@
 """streamlit run app.py   (run train.py first)"""
+from pathlib import Path
+
 import joblib
 import numpy as np
 import pandas as pd
@@ -15,11 +17,14 @@ def load_model():
 
 @st.cache_data
 def load_data():
-    return pd.read_csv("scored_orders.csv"), pd.read_csv("metrics.csv"), pd.read_csv("importance.csv")
+    # Real scored orders when run locally; synthetic demo rows on the public deployment.
+    real = Path("scored_orders.csv").exists()
+    orders = pd.read_csv("scored_orders.csv" if real else "demo_orders.csv")
+    return orders, pd.read_csv("metrics.csv"), pd.read_csv("importance.csv"), real
 
 
 bundle = load_model()
-orders, metrics, importance = load_data()
+orders, metrics, importance, real = load_data()
 
 st.sidebar.header("Filters")
 view = orders
@@ -37,7 +42,8 @@ def category(p):
 
 view = view.assign(risk_category=category(view["late_probability"]))
 st.title("Late Delivery Risk")
-st.caption(f"Model: {bundle['best']}. Scores are for held-out test rows.")
+st.caption(f"Model: {bundle['best']}. " + ("Scores are for held-out test rows." if real else
+           "Demo mode: these order rows are synthetic, not real APL Logistics records."))
 if view.empty:
     st.warning("No orders match these filters.")
     st.stop()

@@ -4,3 +4,5 @@
 *.joblib
 *.zip
 __pycache__/
+!demo_orders.csv
+!model.joblib

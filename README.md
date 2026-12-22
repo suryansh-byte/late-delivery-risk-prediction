@@ -136,7 +136,7 @@ cd late-delivery-risk-prediction
 Install dependencies:
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-train.txt
 ```
 
 ### Run the Project
@@ -296,7 +296,7 @@ This categorization provides a practical way to prioritize orders requiring oper
 
 | Issue | Suggested Solution |
 |---|---|
-| `ModuleNotFoundError` | Run `pip install -r requirements.txt`. |
+| `ModuleNotFoundError` | Run `pip install -r requirements-train.txt`. |
 | `model.joblib` not found | Run `train.py` before launching the dashboard. |
 | `test_predictions.csv` not found | Run `train.py` before executing `analysis.py`. |
 | Dataset not found | Ensure `APL_Logistics.csv` is placed in the project root directory. |
